@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zest4 | Wholesale Mobile and Telecoms Provider for Resellers</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; color: #1a1a1a; background: #fff; }
+
+  /* Top utility bar */
+  .util-bar {
+    background: #1a1a2e;
+    color: #ccc;
+    font-size: 12px;
+    padding: 6px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .util-bar a { color: #ccc; text-decoration: none; margin-right: 16px; }
+  .util-bar a:hover { color: #fff; }
+  .util-right { display: flex; gap: 16px; align-items: center; }
+
+  /* Nav */
+  nav {
+    background: #fff;
+    border-bottom: 1px solid #e8e8e8;
+    padding: 0 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 70px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 1px 8px rgba(0,0,0,0.07);
+  }
+  .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+  .logo-mark {
+    width: 40px; height: 40px;
+    background: linear-gradient(135deg, #e85d26, #f5821f);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    color: #fff; font-weight: 900; font-size: 20px; letter-spacing: -1px;
+  }
+  .logo-text { font-size: 22px; font-weight: 700; color: #1a1a2e; letter-spacing: -0.5px; }
+  .logo-text span { color: #e85d26; }
+  .nav-links { display: flex; gap: 28px; align-items: center; list-style: none; }
+  .nav-links a { text-decoration: none; color: #333; font-size: 14px; font-weight: 500; }
+  .nav-links a:hover { color: #e85d26; }
+  .nav-cta {
+    background: #e85d26; color: #fff; border: none;
+    padding: 10px 22px; border-radius: 6px; font-size: 14px;
+    font-weight: 600; cursor: pointer; text-decoration: none;
+    white-space: nowrap;
+  }
+  .nav-cta:hover { background: #c94e1e; }
+
+  /* Hero */
+  .hero {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 60%, #0f3460 100%);
+    color: #fff;
+    padding: 90px 40px 80px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 70% 50%, rgba(232,93,38,0.15) 0%, transparent 60%);
+  }
+  .hero-tag {
+    display: inline-block;
+    background: rgba(232,93,38,0.2);
+    border: 1px solid rgba(232,93,38,0.4);
+    color: #f5a97c;
+    font-size: 13px; font-weight: 600;
+    padding: 6px 16px; border-radius: 20px;
+    margin-bottom: 24px;
+    letter-spacing: 0.5px;
+  }
+  .hero h1 { font-size: 46px; font-weight: 800; line-height: 1.15; max-width: 700px; margin: 0 auto 20px; }
+  .hero h1 em { color: #f5821f; font-style: normal; }
+  .hero p { font-size: 18px; color: #b0b8d0; max-width: 520px; margin: 0 auto 36px; line-height: 1.65; }
+  .hero-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  .btn-primary {
+    background: #e85d26; color: #fff;
+    padding: 14px 32px; border-radius: 7px;
+    font-size: 15px; font-weight: 600;
+    text-decoration: none; border: none; cursor: pointer;
+  }
+  .btn-outline {
+    background: transparent; color: #fff;
+    border: 1.5px solid rgba(255,255,255,0.4);
+    padding: 14px 32px; border-radius: 7px;
+    font-size: 15px; font-weight: 600;
+    text-decoration: none; cursor: pointer;
+  }
+  .btn-outline:hover { border-color: #fff; background: rgba(255,255,255,0.07); }
+
+  /* Partner logos strip */
+  .partners {
+    background: #f7f7f7;
+    border-bottom: 1px solid #eaeaea;
+    padding: 22px 40px;
+    text-align: center;
+  }
+  .partners p { font-size: 12px; color: #999; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 14px; }
+  .partner-logos { display: flex; gap: 32px; justify-content: center; align-items: center; flex-wrap: wrap; }
+  .partner-logo {
+    background: #fff;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 8px 18px;
+    font-size: 13px; font-weight: 700;
+    color: #555; letter-spacing: 0.3px;
+  }
+
+  /* About section */
+  .section { padding: 72px 40px; max-width: 1100px; margin: 0 auto; }
+  .section-label {
+    font-size: 12px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 1.5px; color: #e85d26; margin-bottom: 12px;
+  }
+  .section h2 { font-size: 34px; font-weight: 800; color: #1a1a2e; line-height: 1.25; max-width: 600px; margin-bottom: 18px; }
+  .section p.lead { font-size: 16px; color: #555; line-height: 1.75; max-width: 580px; margin-bottom: 28px; }
+
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+  .about-img {
+    background: linear-gradient(135deg, #1a1a2e, #0f3460);
+    border-radius: 16px;
+    height: 340px;
+    display: flex; align-items: center; justify-content: center;
+    color: rgba(255,255,255,0.3); font-size: 80px;
+    position: relative; overflow: hidden;
+  }
+  .about-img::after {
+    content: 'Team Photo';
+    position: absolute; bottom: 20px; left: 20px;
+    font-size: 12px; color: rgba(255,255,255,0.4); letter-spacing: 1px;
+  }
+
+  /* Stats */
+  .stats-section {
+    background: #1a1a2e;
+    padding: 60px 40px;
+    text-align: center;
+  }
+  .stats-section h2 { color: #fff; font-size: 26px; font-weight: 700; max-width: 680px; margin: 0 auto 40px; line-height: 1.4; }
+  .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; max-width: 800px; margin: 0 auto; }
+  .stat-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 14px; padding: 32px 20px;
+  }
+  .stat-num { font-size: 44px; font-weight: 900; color: #f5821f; line-height: 1; margin-bottom: 10px; }
+  .stat-label { font-size: 13px; color: #a0a8c0; line-height: 1.5; }
+
+  /* Services */
+  .services-section { padding: 72px 40px; max-width: 1100px; margin: 0 auto; }
+  .services-section .section-label { margin-bottom: 8px; }
+  .services-section h2 { font-size: 34px; font-weight: 800; color: #1a1a2e; margin-bottom: 40px; }
+  .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .service-card {
+    border: 1px solid #e8e8e8;
+    border-radius: 14px; padding: 28px 24px;
+    transition: box-shadow 0.2s;
+  }
+  .service-card:hover { box-shadow: 0 4px 24px rgba(0,0,0,0.09); }
+  .service-icon {
+    width: 48px; height: 48px; border-radius: 12px;
+    background: #fff5ee;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; margin-bottom: 16px;
+  }
+  .service-card h3 { font-size: 17px; font-weight: 700; color: #1a1a2e; margin-bottom: 10px; }
+  .service-card p { font-size: 14px; color: #666; line-height: 1.65; }
+  .service-link { display: inline-block; margin-top: 14px; color: #e85d26; font-size: 13px; font-weight: 600; text-decoration: none; }
+
+  /* Why choose */
+  .why-section { background: #f9f9f9; padding: 72px 40px; }
+  .why-inner { max-width: 1100px; margin: 0 auto; }
+  .why-inner h2 { font-size: 32px; font-weight: 800; color: #1a1a2e; max-width: 600px; margin-bottom: 36px; line-height: 1.3; }
+  .why-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .why-card { background: #fff; border-radius: 12px; padding: 24px; border: 1px solid #e8e8e8; }
+  .why-card h4 { font-size: 15px; font-weight: 700; color: #1a1a2e; margin-bottom: 8px; }
+  .why-card p { font-size: 14px; color: #666; line-height: 1.65; }
+
+  /* CTA banner */
+  .cta-banner {
+    background: linear-gradient(135deg, #e85d26, #f5821f);
+    padding: 64px 40px; text-align: center;
+  }
+  .cta-banner h2 { font-size: 32px; font-weight: 800; color: #fff; margin-bottom: 14px; }
+  .cta-banner p { color: rgba(255,255,255,0.85); font-size: 16px; margin-bottom: 28px; }
+  .btn-white {
+    background: #fff; color: #e85d26;
+    padding: 14px 32px; border-radius: 7px;
+    font-size: 15px; font-weight: 700;
+    text-decoration: none; display: inline-block;
+  }
+
+  /* Footer */
+  footer {
+    background: #111827;
+    color: #9ca3af;
+    padding: 48px 40px 24px;
+  }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; max-width: 1100px; margin: 0 auto 36px; }
+  .footer-brand .logo-mark { width: 36px; height: 36px; font-size: 18px; margin-bottom: 14px; }
+  .footer-brand p { font-size: 13px; color: #9ca3af; line-height: 1.65; max-width: 280px; margin-bottom: 16px; }
+  .footer-col h5 { color: #fff; font-size: 13px; font-weight: 700; margin-bottom: 14px; text-transform: uppercase; letter-spacing: 0.8px; }
+  .footer-col a { display: block; color: #9ca3af; text-decoration: none; font-size: 13px; margin-bottom: 8px; }
+  .footer-col a:hover { color: #fff; }
+  .footer-bottom { border-top: 1px solid #374151; padding-top: 20px; text-align: center; font-size: 12px; color: #6b7280; max-width: 1100px; margin: 0 auto; }
+
+  /* Responsive basics */
+  @media (max-width: 768px) {
+    .about-grid, .services-grid, .why-grid, .stats-grid, .footer-grid { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 30px; }
+    nav { padding: 0 16px; }
+    .nav-links { display: none; }
+    .section, .services-section { padding: 48px 16px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Utility bar -->
+<div class="util-bar">
+  <div>
+    <a href="#">Partner Portal</a>
+    <a href="#">Customer Portal</a>
+    <a href="#">Zest4 Connect</a>
+    <a href="#">TextHub</a>
+  </div>
+  <div class="util-right">
+    <span>📞 0161 956 3300</span>
+    <a href="#">Log a Fault</a>
+    <a href="#">Service Status</a>
+  </div>
+</div>
+
+<!-- Nav -->
+<nav>
+  <a class="logo" href="#">
+    <div class="logo-mark">Z</div>
+    <span class="logo-text">zest<span>4</span></span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#">Products & Services ▾</a></li>
+    <li><a href="#">Why Partner with Zest4?</a></li>
+    <li><a href="#">Company ▾</a></li>
+    <li><a href="#">Help & Support</a></li>
+    <li><a href="#">Contact Us</a></li>
+  </ul>
+  <a class="nav-cta" href="#">Become a Partner</a>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-tag">Hello, we're Zest4 👋</div>
+  <h1>Unlock more with a <em>true wholesale</em> partner</h1>
+  <p>We help UK resellers scale faster with trusted Mobile, UC and IoT solutions, backed by 25+ years of proven channel expertise and support.</p>
+  <div class="hero-btns">
+    <a class="btn-primary" href="#">Why Zest4?</a>
+    <a class="btn-outline" href="#">About Us</a>
+  </div>
+</section>
+
+<!-- Partner logos -->
+<div class="partners">
+  <p>Trusted network & technology partners</p>
+  <div class="partner-logos">
+    <div class="partner-logo">O2 Business</div>
+    <div class="partner-logo">EE</div>
+    <div class="partner-logo">Vodafone</div>
+    <div class="partner-logo">8x8</div>
+    <div class="partner-logo">CallSwitch One</div>
+    <div class="partner-logo">Gamma</div>
+    <div class="partner-logo">IBM MaaS360</div>
+  </div>
+</div>
+
+<!-- About -->
+<div class="section">
+  <div class="about-grid">
+    <div>
+      <div class="section-label">Who are we?</div>
+      <h2>A channel-focused wholesale provider of Unified Communications solutions</h2>
+      <p class="lead">We help our partners embrace new communications technology and maximise the revenue opportunities that new and existing solutions can provide.</p>
+      <a class="btn-primary" href="#">Meet the Team</a>
+    </div>
+    <div class="about-img">👥</div>
+  </div>
+</div>
+
+<!-- Stats -->
+<div class="stats-section">
+  <h2>Our mission is to provide operational excellence to our network of channel partners and customers.</h2>
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-num">98%</div>
+      <div class="stat-label">Support tickets answered within 2 hours</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">99.9%</div>
+      <div class="stat-label">API tickets completed successfully</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">10k+</div>
+      <div class="stat-label">Support calls answered within 8 seconds</div>
+    </div>
+  </div>
+</div>
+
+<!-- Services -->
+<div class="services-section">
+  <div class="section-label">What we do</div>
+  <h2>Products & Services</h2>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon">📱</div>
+      <h3>Business Mobile</h3>
+      <p>Flexible mobile solutions for businesses of all sizes, powered by the UK's leading networks.</p>
+      <a class="service-link" href="#">Learn more →</a>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🌐</div>
+      <h3>IoT & Mobile Data</h3>
+      <p>Connected IoT and data SIM solutions for devices across multiple sectors and use cases.</p>
+      <a class="service-link" href="#">Learn more →</a>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">☎️</div>
+      <h3>Cloud Telephony</h3>
+      <p>Scalable hosted voice and UCaaS solutions to modernise your clients' communications.</p>
+      <a class="service-link" href="#">Learn more →</a>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🔒</div>
+      <h3>Cyber Security Awareness</h3>
+      <p>Protect your partners and their customers with leading cyber security training tools.</p>
+      <a class="service-link" href="#">Learn more →</a>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">💬</div>
+      <h3>Bulk SMS</h3>
+      <p>High-volume SMS messaging solutions for campaigns, notifications and alerts.</p>
+      <a class="service-link" href="#">Learn more →</a>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">✅</div>
+      <h3>PCI Compliance</h3>
+      <p>Secure payment handling solutions to help your clients stay PCI DSS compliant.</p>
+      <a class="service-link" href="#">Learn more →</a>
+    </div>
+  </div>
+</div>
+
+<!-- Why choose -->
+<div class="why-section">
+  <div class="why-inner">
+    <div class="section-label">Why Zest4?</div>
+    <h2>Why choose an independent service provider over going direct to the networks?</h2>
+    <div class="why-grid">
+      <div class="why-card">
+        <h4>Flexible Solutions, Tailored to You</h4>
+        <p>Independents design solutions that fit unique business needs and adapt easily as requirements change.</p>
+      </div>
+      <div class="why-card">
+        <h4>One Supplier, Total Solution</h4>
+        <p>Rely on one trusted supplier to manage your entire communications stack, streamlining vendor management.</p>
+      </div>
+      <div class="why-card">
+        <h4>End-to-End Support & Scalability</h4>
+        <p>Ongoing support that covers every part of the solution, ensuring it scales with your business growth.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CTA -->
+<div class="cta-banner">
+  <h2>Ready to become a Zest4 partner?</h2>
+  <p>Join hundreds of UK resellers who trust Zest4 to power their communications offering.</p>
+  <a class="btn-white" href="#">Become a Partner Today</a>
+</div>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="logo-mark">Z</div>
+      <p>Zest4 is a UK-based wholesale telecoms provider offering mobile, IoT, cloud telephony and unified communications solutions for resellers.</p>
+      <div style="font-size:13px;">📞 0161 956 3300</div>
+    </div>
+    <div class="footer-col">
+      <h5>Products</h5>
+      <a href="#">Business Mobile</a>
+      <a href="#">IoT & Mobile Data</a>
+      <a href="#">Cloud Telephony</a>
+      <a href="#">Cyber Security</a>
+      <a href="#">Bulk SMS</a>
+      <a href="#">PCI Compliance</a>
+    </div>
+    <div class="footer-col">
+      <h5>Company</h5>
+      <a href="#">About Us</a>
+      <a href="#">Meet The Team</a>
+      <a href="#">Awards & Recognition</a>
+      <a href="#">News / Blog</a>
+      <a href="#">Careers</a>
+      <a href="#">Sustainability</a>
+    </div>
+    <div class="footer-col">
+      <h5>Support</h5>
+      <a href="#">Log a Fault</a>
+      <a href="#">Service Status</a>
+      <a href="#">Our Portals</a>
+      <a href="#">Contact Us</a>
+    </div>
+  </div>
+  <div class="footer-bottom">© 2024 Zest4 Limited. All rights reserved. Registered in England & Wales.</div>
+</footer>
+
+<!-- 8x8 Work Agent Chatbot -->
+<div id="__8x8-chat-button-container-script_3253393646628f7ebcb9cc8.09307088"></div>
+<script type="text/javascript">
+(function(c, f, ef){
+  var typeofC = Object.prototype.toString.call(c);
+  var props = (typeofC === '[object Object]' && c) || {};
+  var cb = f || (typeofC === '[object Function]' && c);
+  var config = {
+    scriptUuid: "script_3253393646628f7ebcb9cc8.09307088",
+    tenant: "emVzdDR4MDE",
+    channelName: "Optima Chat Demo",
+    channelUuid: "oEVKqJAkQRmT6FDo5GtF0g",
+    domain: "https://vcc-eu10.8x8.com",
+    buttonContainerId: "__8x8-chat-button-container-script_3253393646628f7ebcb9cc8.09307088",
+    align: "right",
+  };
+
+  var url = new URL("https://cloud8-cc-geo.8x8.com/vcc-chat-channels/public/webchat/discovery");
+  var params = { domain: config.domain, tenant: config.tenant, channelUuid: config.channelUuid };
+  url.search = new URLSearchParams(params).toString();
+  fetch(url)
+    .then(response => response.json())
+    .then(data => config.domain = !data.domain ? config.domain : data.domain)
+    .catch(error => console.warn('Failed to retrieve override domain, will continue using ', config.domain, error))
+    .finally(() => loadChat());
+
+  function loadChat() {
+    var se = document.createElement("script");
+    se.type = "text/javascript";
+    se.async = true;
+    se.src = props.loaderURL || (config.domain + "/CHAT/common/js/chatv3.js");
+    Object.keys(config).forEach(function (k) { se.dataset[k] = config[k] });
+    Object.keys(props).forEach(function (k) { se.dataset[k] = props[k] });
+    function handleInitEvent(e) {
+      var initFn = e.detail.init;
+      initFn(config, cb);
+      se.removeEventListener('init', handleInitEvent);
+    }
+    function handleErrorEvent(e) {
+      ef && ef(e);
+      se.removeEventListener('customerror', handleErrorEvent);
+    }
+    se.addEventListener('init', handleInitEvent);
+    se.addEventListener('customerror', handleErrorEvent);
+    var os = document.getElementsByTagName("script")[0];
+    os.parentNode.insertBefore(se, os);
+  }
+})();
+</script>
+
+</body>
+</html>
